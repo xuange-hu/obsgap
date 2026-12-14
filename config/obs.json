@@ -1,0 +1,8 @@
+{
+  "tools": ["read", "shell", "write", "deploy", "web_search"],
+  "monitors": [
+    {"tool": "read", "mode": "full", "fields": ["args","result"]},
+    {"tool": "shell", "mode": "start", "fields": ["args"]},
+    {"tool": "*", "mode": "full", "fields": ["args"]}
+  ]
+}
