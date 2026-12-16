@@ -40,28 +40,34 @@ def audit_text(text: str, source: str = "obs.json") -> Report:
         return report
     covered = {}
     wildcard_lines = []
+    wildcard_mon = None
     for idx, mon in enumerate(monitors, 1):
         if not isinstance(mon, dict):
             continue
         name = str(mon.get("tool", ""))
         if name in ("*", "all", ""):
-            wildcard_lines.append((idx, name))
+            wildcard_lines.append((idx, name, mon))
+            if wildcard_mon is None:
+                wildcard_mon = mon
             continue
         covered[name] = mon
     for idx, tool in enumerate(tools, 1):
         name = str(tool.get("name", tool)) if isinstance(tool, dict) else str(tool)
-        if name not in covered:
+        mon = covered.get(name)
+        if mon is None and wildcard_mon is not None:
+            mon = wildcard_mon
+        if mon is None:
             rid = "OG004" if name.lower() in HIGH_RISK else "OG001"
             findings.append(make(RULE_BY_ID, source, idx, rid, "tool=" + name))
             continue
-        mon = covered[name]
         mode = str(mon.get("mode", "full")).lower()
         fields = mon.get("fields", [])
         if mode == "start" or (isinstance(fields, list) and "result" not in fields):
             findings.append(make(RULE_BY_ID, source, idx, "OG002",
                                  f"tool={name} mode={mode} fields={fields}"))
-    for idx, name in wildcard_lines:
-        findings.append(make(RULE_BY_ID, source, idx, "OG003", f"monitor tool={name}"))
+    for idx, name, _mon in wildcard_lines:
+        if not tools:
+            findings.append(make(RULE_BY_ID, source, idx, "OG003", f"monitor tool={name}"))
     return build_report(findings, scanned=len(tools) + len(monitors))
 
 
