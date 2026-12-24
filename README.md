@@ -6,20 +6,26 @@
 
 ```bash
 cd obsgap
-python -m pip install -e .
+python -m pip install "obsgap @ git+https://github.com/xuange-hu/obsgap@v1"
 python -m obsgap --policy config/obs.json
 python -m obsgap --policy config/obs.json --format json
 python -m obsgap --policy config/obs.json --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 obsgap report
-  scanned   : 9
-  findings  : 2
-  [critical  ] OG004 obs.json:5 high-risk tool unmonitored
-             evidence: tool=deploy
+  scanned   : 8
+  findings  : 4
+  [medium  ] OG002 obs.json:2 start-only coverage
+             evidence: tool=shell mode=start fields=['args']
+  [medium  ] OG002 obs.json:3 start-only coverage
+             evidence: tool=write mode=full fields=['args']
+  [medium  ] OG002 obs.json:4 start-only coverage
+             evidence: tool=deploy mode=full fields=['args']
+  [medium  ] OG002 obs.json:5 start-only coverage
+             evidence: tool=web_search mode=full fields=['args']
 ```
 
 ## 规则表
