@@ -1,5 +1,8 @@
 # obsgap
 
+
+[![ci](https://github.com/xuange-hu/obsgap/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/obsgap/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/obsgap/releases/tag/v1)
+
 **AISI 实测：只看动作日志的监控漏掉 45% 的沙箱逃逸。obsgap 把「声明要监控的工具」与「真有规则覆盖的工具」对账，找出监控盲区。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
